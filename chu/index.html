@@ -1,0 +1,50 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hoạt động NPP</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#f4f7f7;--panel:#fff;--fg:#14302e;--muted:#5d716f;--line:#d6e2e0;--accent:#0f766e;--ink:#fff;--bad:#b42318;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1716;--panel:#15211f;--fg:#e3eeec;--muted:#93a8a5;--line:#263634;--accent:#2bb3a5;--ink:#06201d;--bad:#f97066}}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--fg);display:flex;flex-direction:column}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-left))}
+.bar b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.seg{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--fg);padding:6px 14px;border-radius:7px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.seg button small{font-size:11px;color:var(--muted)}.seg button[aria-pressed=true]{background:var(--accent);color:var(--ink);font-weight:600}.seg button[aria-pressed=true] small{color:var(--ink)}
+.out{margin-left:auto;font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 10px;cursor:pointer}
+.stage{flex:1;min-height:0;position:relative}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+.msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px}
+.login{margin:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;width:min(360px,90vw);display:flex;flex-direction:column;gap:12px}
+.login h1{font-size:19px;margin:0}.login p{margin:0;color:var(--muted);font-size:14px}
+.login input[type=password]{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--fg)}
+.login label{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.login button{font:inherit;font-size:16px;font-weight:600;padding:10px;border:0;border-radius:9px;background:var(--accent);color:var(--ink);cursor:pointer}
+.err{color:var(--bad);font-size:14px;min-height:1em}
+</style></head><body>
+<form class="login" id="login"><h1>Hoạt động NPP</h1><p>Trang riêng của chủ NPP Hải Nguyên – Hải Hà. Nhập mật khẩu để xem.</p>
+<input type="password" id="pw" autocomplete="current-password" placeholder="Mật khẩu" required>
+<label><input type="checkbox" id="rem" checked> Ghi nhớ trên thiết bị này</label>
+<button type="submit" id="go">Mở</button><div class="err" id="err"></div></form>
+<script>
+const SALT='c64d75ccb6c24a620ffd7345ce92dfcd',V='mxgy72ar',frames={},urls={};let KEY=null;
+const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+async function derive(p){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:hex(SALT),iterations:310000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);}
+async function load(k){const r=await fetch(k+'.enc?v='+V,{cache:'no-store'});if(!r.ok)throw new Error('net');const b=new Uint8Array(await r.arrayBuffer());
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},KEY,b.slice(12));
+ const html=await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ return URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));}
+function ui(){document.body.innerHTML='<div class="bar"><b>Nhà phân phối</b><div class="seg"><button data-k="hn" aria-pressed="true">Hải Nguyên<small>GS Lâm Đại</small></button><button data-k="hh" aria-pressed="false">Hải Hà<small>GS Nguyễn Quốc Đức</small></button></div><button class="out" id="out">Đăng xuất</button></div><div class="stage" id="stage"></div>';
+ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>show(b.dataset.k));
+ document.getElementById('out').onclick=()=>{try{localStorage.removeItem('owner.pw')}catch(e){}location.reload();};
+ let k0=location.hash.slice(1);if(k0!=='hh'&&k0!=='hn'){try{k0=localStorage.getItem('owner.npp')||'hn'}catch(e){k0='hn'}}show(k0);}
+async function show(k){document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));
+ try{localStorage.setItem('owner.npp',k)}catch(e){} history.replaceState(null,'','#'+k);
+ const st=document.getElementById('stage');for(const x in frames)frames[x].hidden=(x!==k);
+ if(!frames[k]){const m=document.createElement('div');m.className='msg';m.textContent='Đang tải '+(k==='hh'?'Hải Hà':'Hải Nguyên')+'…';st.appendChild(m);
+  try{urls[k]=urls[k]||await load(k);const f=document.createElement('iframe');f.src=urls[k];f.title=k;st.appendChild(f);frames[k]=f;for(const x in frames)frames[x].hidden=(x!==document.querySelector('.seg button[aria-pressed=true]').dataset.k);}
+  catch(e){m.textContent='Không tải được dữ liệu. Kiểm tra mạng rồi tải lại trang.';return;} m.remove();}}
+async function tryPw(p,rem){KEY=await derive(p);try{urls.hn=await load('hn');}catch(e){KEY=null;return e.message==='net'?'net':'bad';}
+ try{rem?localStorage.setItem('owner.pw',p):localStorage.removeItem('owner.pw')}catch(e){} ui();return 'ok';}
+document.getElementById('login').onsubmit=async ev=>{ev.preventDefault();const go=document.getElementById('go'),er=document.getElementById('err');go.disabled=true;go.textContent='Đang mở…';er.textContent='';
+ const r=await tryPw(document.getElementById('pw').value.trim(),document.getElementById('rem').checked);
+ if(r!=='ok'){er.textContent=r==='net'?'Không tải được dữ liệu, kiểm tra mạng.':'Sai mật khẩu.';go.disabled=false;go.textContent='Mở';}};
+(async()=>{let p=null;try{p=localStorage.getItem('owner.pw')}catch(e){} if(p){const go=document.getElementById('go');go.textContent='Đang mở…';if(await tryPw(p,true)!=='ok'){go.textContent='Mở';}}})();
+</script></body></html>
