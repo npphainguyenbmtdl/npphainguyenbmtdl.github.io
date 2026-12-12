@@ -24,7 +24,7 @@ html,body{height:100%;margin:0}body{background:var(--bg);color:var(--fg);display
 <label><input type="checkbox" id="rem" checked> Ghi nhớ trên thiết bị này</label>
 <button type="submit" id="go">Mở</button><div class="err" id="err"></div></form>
 <script>
-const SALT='c64d75ccb6c24a620ffd7345ce92dfcd',V='mxkaj9gt',frames={},urls={};let KEY=null;
+const SALT='c64d75ccb6c24a620ffd7345ce92dfcd',V='mxkapp0e',frames={},urls={};let KEY=null;
 const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 async function derive(p){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:hex(SALT),iterations:310000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);}
 async function load(k){const r=await fetch(k+'.enc?v='+V,{cache:'no-store'});if(!r.ok)throw new Error('net');const b=new Uint8Array(await r.arrayBuffer());
