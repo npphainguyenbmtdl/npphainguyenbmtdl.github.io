@@ -212,6 +212,7 @@ label>.dw,.npf label>.dw{flex:none;width:100%;max-width:220px}
   <label>Dán mã đổi mật khẩu nhân viên gửi (HNPW-…)<textarea id="admC"></textarea></label>
   <div style="display:flex;gap:8px"><button class="btn pri" id="admA" type="button">Áp dụng mã</button><button class="btn" id="admX" type="button">Đóng</button></div>
   <div class="err" id="admE"></div>
+  <div id="rsAllB" hidden style="border:1px solid var(--line,#ddd);border-radius:10px;padding:10px 12px;display:grid;gap:8px"><b>Cấp lại mật khẩu ban đầu cho tất cả nhân viên</b><p class="sub" style="margin:0" id="rsAllT"></p><button class="btn pri" id="rsAll" type="button">Cấp lại cho tất cả</button></div>
   <details id="addBox" hidden style="border:1px solid var(--line,#ddd);border-radius:10px;padding:10px 12px">
     <summary style="cursor:pointer;font-weight:600">＋ Thêm tài khoản</summary>
     <div style="display:grid;gap:8px;margin-top:10px">
@@ -229,7 +230,7 @@ label>.dw,.npf label>.dw{flex:none;width:100%;max-width:220px}
 </div></div>
 
 <script>
-(function(){const B='1798650761';fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B&&new URLSearchParams(location.search).get('v')!==v)location.replace(location.pathname+'?v='+v+location.hash);}).catch(()=>{});})();
+(function(){const B='1798651300';fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B&&new URLSearchParams(location.search).get('v')!==v)location.replace(location.pathname+'?v='+v+location.hash);}).catch(()=>{});})();
 (function(){
 'use strict';
 const BL={}, U={}, IT=310000;let AS={};const AS0=AS;
@@ -332,10 +333,17 @@ if(SRC){const scanMic=n=>{if(n.nodeType!==1)return;if(n.matches&&n.matches('inpu
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(scanMic))).observe(document.body,{childList:true,subtree:true});document.querySelectorAll('input[type=search]').forEach(addMic);}
 function admList(){const can=!!(SESS&&SESS.dks),q=NOD($('admQ').value||'');
   $('admL').innerHTML=(can?'':'')+Object.keys(U).filter(c=>!q||NOD(c).includes(q)||NOD(U[c].n).includes(q)).slice(0,60).map(c=>'<div class="acc"><div><b>'+esc(U[c].n)+'</b> · '+esc(c)+'<small>'+esc(U[c].cv||RL[U[c].r]||'')+' · '+esc(U[c].bp||'')+(U[c].pq?' · <b>đã phân quyền</b>':'')+(U[c].web?' · <b>thêm trên web</b>'+(U[c].note?' ('+esc(U[c].note)+')':''):'')+' · '+(U[c].t?(U[c].by==='qt'?'Quản trị cấp lại ':'Tự đổi ')+U[c].t.split('-').reverse().join('/'):'Mật khẩu ban đầu')+'</small></div>'+(can?'<span><input type="text" placeholder="Mật khẩu mới" id="rs-'+c+'" style="width:130px"> <button class="btn" data-rs="'+c+'">Lưu</button>'+(API&&SESS.mk?' <button class="btn" data-pq="'+c+'">Phân quyền</button>':'')+(U[c].web&&API?' <button class="btn" data-del="'+c+'" title="Xóa tài khoản thêm trên web">Xóa</button>':'')+'</span>':'')+'</div><div class="pqbox" id="pq-'+c+'" hidden>'+'</div>').join('');}
-function admOpen(){if(!API){$('admA').hidden=true;$('admC').closest('label').hidden=true;$('adm').querySelector('.sub').textContent='Danh sách tài khoản đang dùng. Thêm người, cấp lại mật khẩu, phân quyền ngay trên trang cần máy chủ riêng của Hải Nguyên (chưa có); trước mắt nhắn Claude làm.';}if(API){$('admA').hidden=true;$('admC').closest('label').hidden=true;$('adm').querySelector('.sub').textContent='Nhân viên tự đổi mật khẩu ngay trên web. Ai quên thì cấp lại ở đây: nhập mật khẩu mới, bấm Lưu, rồi báo cho người đó. Thêm người hoặc đổi quyền: nhắn Claude.';}$('admC').value='';amsg('');adPrep();admList();if(API&&SESS.aa)may({act:'list',ah:SESS.H,aa:SESS.aa}).then(async j=>{for(const c in U){const o=j.l[await uk(c)];if(o){U[c].t=o.t;U[c].by=o.by;}}admList();}).catch(x=>amsg(x.message));$('adm').hidden=false;}
+function admOpen(){if(!API){$('admA').hidden=true;$('admC').closest('label').hidden=true;$('adm').querySelector('.sub').textContent='Danh sách tài khoản đang dùng. Thêm người, cấp lại mật khẩu, phân quyền ngay trên trang cần máy chủ riêng của Hải Nguyên (chưa có); trước mắt nhắn Claude làm.';}if(API){$('admA').hidden=true;$('admC').closest('label').hidden=true;$('adm').querySelector('.sub').textContent='Nhân viên tự đổi mật khẩu ngay trên web. Ai quên thì cấp lại ở đây: nhập mật khẩu mới, bấm Lưu, rồi báo cho người đó. Thêm người hoặc đổi quyền: nhắn Claude.';}$('admC').value='';amsg('');adPrep();rsPrep();admList();if(API&&SESS.aa)may({act:'list',ah:SESS.H,aa:SESS.aa}).then(async j=>{for(const c in U){const o=j.l[await uk(c)];if(o){U[c].t=o.t;U[c].by=o.by;}}admList();}).catch(x=>amsg(x.message));$('adm').hidden=false;}
 $('bAdm').addEventListener('click',admOpen);$('admX').onclick=()=>$('adm').hidden=true;$('admQ').addEventListener('input',admList);
 $('adm').addEventListener('click',async e=>{const b=e.target.closest('[data-rs]');if(b){const c=b.dataset.rs,v=$('rs-'+c).value.trim();if(v.length<6){amsg('Mật khẩu cần ít nhất 6 ký tự.');return;}
   b.disabled=true;amsg('Đang lưu…',true);try{const mk=b64(SESS.dks[c]),q=await khoa(c,v);await may({act:'reset',ah:SESS.H,aa:SESS.aa,h:await uk(c),na:q.na,w:toB64(await genc(q.k,mk))});U[c].t=todayS();U[c].by='qt';admList();amsg('Đã cấp mật khẩu mới cho '+U[c].n+': '+v,true);}catch(x){amsg(x.message);}finally{b.disabled=false;}}});
+let rsLoi=null;
+function rsPrep(){const ok=!!(API&&MKD&&SESS&&SESS.dks&&SESS.aa);$('rsAllB').hidden=!ok;if(!ok)return;const b=$('rsAll');b.dataset.ok='';if(!b.disabled)b.textContent='Cấp lại cho tất cả';$('rsAllT').textContent='Đặt mật khẩu của toàn bộ nhân viên về mật khẩu ban đầu: '+MKD+'. Ai đã tự đổi cũng bị đặt lại. Tài khoản quản trị giữ nguyên. Mất khoảng 1–3 phút.';}
+$('rsAll').addEventListener('click',async()=>{const b=$('rsAll');if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Bấm lần nữa để xác nhận';return;}
+  const ds=rsLoi||Object.keys(SESS.dks).filter(c=>c!==SESS.code&&!(U[c]&&U[c].r==='admin')),loi=[];let n=0,why='';b.disabled=true;b.dataset.ok='';
+  for(const c of ds){b.textContent='Đang cấp lại '+(++n)+'/'+ds.length+' – đừng đóng trang';try{const q=await khoa(c,MKD);await may({act:'reset',ah:SESS.H,aa:SESS.aa,h:await uk(c),na:q.na,w:toB64(await genc(q.k,b64(SESS.dks[c])))});if(U[c]){U[c].t=todayS();U[c].by='qt';}}catch(x){loi.push(c);why=x.message;}}
+  b.disabled=false;admList();rsLoi=loi.length?loi:null;b.textContent=loi.length?'Làm lại '+loi.length+' tài khoản bị lỗi':'Cấp lại cho tất cả';
+  amsg(loi.length?'Đã cấp lại '+(ds.length-loi.length)+'/'+ds.length+' tài khoản. Chưa được: '+loi.join(', ')+'. '+why:'Đã cấp lại mật khẩu ban đầu cho '+ds.length+' nhân viên: '+MKD,!loi.length);});
 $('admA').addEventListener('click',async()=>{const raw=$('admC').value.replace(/\s+/g,'');if(!raw.startsWith('HNPW-')){amsg('Mã phải bắt đầu bằng HNPW-.');return;}
   let o;try{o=JSON.parse(decodeURIComponent(escape(atob(raw.slice(5)))));}catch(x){amsg('Mã bị thiếu hoặc sai, nhờ nhân viên sao chép lại toàn bộ.');return;}
   if(!U[o.c]||!o.s||!o.w){amsg('Mã không có tài khoản hợp lệ.');return;}
