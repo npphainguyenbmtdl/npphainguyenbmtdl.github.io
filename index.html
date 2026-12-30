@@ -229,7 +229,7 @@ label>.dw,.npf label>.dw{flex:none;width:100%;max-width:220px}
 </div></div>
 
 <script>
-(function(){const B='1798647782';fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B&&new URLSearchParams(location.search).get('v')!==v)location.replace(location.pathname+'?v='+v+location.hash);}).catch(()=>{});})();
+(function(){const B='1798648696';fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B&&new URLSearchParams(location.search).get('v')!==v)location.replace(location.pathname+'?v='+v+location.hash);}).catch(()=>{});})();
 (function(){
 'use strict';
 const BL={}, U={}, IT=310000;let AS={};const AS0=AS;
@@ -243,7 +243,7 @@ const gdec=async(k,buf)=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-G
 const genc=async(k,buf)=>{const iv=crypto.getRandomValues(new Uint8Array(12));return cat(iv,new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,buf)));};
 let KJ={v:1,w:{}}, SESS=null, D=null, OWNER=false;
 const ONGH=/github\.io$/.test(location.hostname);
-const API=''.startsWith('http')?'':'';const MKD='Hainguyen@123';
+const API='https://script.google.com/macros/s/AKfycbwpkTrR9g2B8rpnVmtY2jc-8ywGNC2ntYvxKET3oSNIn45Ub46mjyT1yp5Oa-VhdyoG/exec'.startsWith('http')?'https://script.google.com/macros/s/AKfycbwpkTrR9g2B8rpnVmtY2jc-8ywGNC2ntYvxKET3oSNIn45Ub46mjyT1yp5Oa-VhdyoG/exec':'';const MKD='Hainguyen@123';
 const hex=u=>[...new Uint8Array(u)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const NPPK='hndh';
 const proofOf=async raw=>toB64(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)));
