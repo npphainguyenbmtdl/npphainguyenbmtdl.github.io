@@ -230,7 +230,7 @@ label>.dw,.npf label>.dw{flex:none;width:100%;max-width:220px}
 </div></div>
 
 <script>
-(function(){const B='1798687759';fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B&&new URLSearchParams(location.search).get('v')!==v)location.replace(location.pathname+'?v='+v+location.hash);}).catch(()=>{});})();
+(function(){const B='1798688208';fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B&&new URLSearchParams(location.search).get('v')!==v)location.replace(location.pathname+'?v='+v+location.hash);}).catch(()=>{});})();
 (function(){
 'use strict';
 const BL={}, U={}, IT=310000;let AS={};const AS0=AS;
@@ -1293,7 +1293,7 @@ function vDP(m){if(!nsReady(m)){const X=Object.entries(D.xeinfo||{}).filter(([b,
     if(tmp.length){const c4=card('Điều động tạm đang và sắp có hiệu lực');c4.appendChild(table(tmp,[['Từ','tu_ngay',DM],['Đến','den_ngay',DM],['Họ tên','ten'],['Xe · vị trí','xe_moi',null,'',(v,r)=>esc(v+' · '+(VTN[r.vt_moi]||''))],['Thay cho','thay_ten'],['Xe gốc','xe_cu']],{search:false}));m.appendChild(c4);}
     /* Đội hình */
     const c2=card('Đội hình xe hiện tại');const R=[...HR.roster].sort((a,b)=>a.xe.localeCompare(b.xe)||['tx','txc','ghc','ghp'].indexOf(a.vt)-['tx','txc','ghc','ghp'].indexOf(b.vt));
-    c2.appendChild(table(R,[['Xe','xe',null,'mg'],['Vị trí','vt',v=>VTN[v]||''],['Họ tên','ten',null,'',(v,r)=>esc(v)+(r.tt?' · Thực tập':'')],['Mã','ma'],['Từ ngày','tu_ngay',DM]],{merge:r=>r.xe,ph:'Tìm xe hoặc tên…'}));m.appendChild(c2);
+    c2.appendChild(table(R,[['Xe','xe',null,'mg'],['Vị trí','vt',v=>VTN[v]||''],['Họ tên','ten',null,'',(v,r)=>esc(v)+(r.tt?' · Thực tập':'')],['Mã','ma'],['Từ ngày','tu_ngay',DM]],{merge:r=>r.xe,ph:'Tìm xe hoặc tên…'}));{const q=Object.keys(HR.dp||{}).filter(k=>U[k]&&!ROS[k]);if(q.length)c2.appendChild(h('div',{class:'note',style:'margin-top:10px'},'<b>Không có xe cố định, điều động khi cần:</b> '+q.map(k=>esc(U[k].n)+' ('+esc(HR.dp[k])+')').join('; ')+'.'));}m.appendChild(c2);
 }
   nsBind();}
 function nsBellBody(m){const me=HR.me;
@@ -1418,6 +1418,7 @@ function ddBind(dg){const R=HR.roster,ROS={};R.forEach(r=>ROS[r.ma]=r);const tod
         it.push({group:'Gợi ý – người cùng xe '+xe,label:lab(r.ma),sub,ma:r.ma,set});used.add(r.ma);});}
     const cand=ppl.filter(k=>!used.has(k)&&free(k)&&ROS[k]&&ROS[k].vt==='ghp'&&!ROS[k].tt&&RH[k]&&(RH[k].ghc||RH[k].tx)).sort((a,b)=>((teamOf(b)===T)-(teamOf(a)===T))||((RH[b].ghc+RH[b].tx)-(RH[a].ghc+RH[a].tx))||U[a].n.localeCompare(U[b].n,'vi'));
     cand.forEach(k=>{const t=teamOf(k);it.push({group:T?'Gợi ý – GH phụ từng làm vai trò chính (ưu tiên đội '+(TEAMN[T]||T)+')':'Gợi ý – GH phụ từng làm vai trò chính',label:lab(k),sub:hist(k)+(t?' · đội '+(TEAMN[t]||t):''),ma:k});used.add(k);});
+    Object.keys(HR.dp||{}).filter(k=>U[k]&&!used.has(k)&&k!==st.thay).sort((a,b)=>free(b)-free(a)).forEach(k=>{it.push({group:'Dự phòng, phụ kho – có thể điều động ra xe',label:lab(k),sub:(free(k)?'':'Đang nghỉ phép · ')+HR.dp[k],ma:k,key:k});used.add(k);});
     Object.keys(U).filter(k=>/^kho$/i.test(U[k].bp||'')&&!used.has(k)&&k!==st.thay).sort((a,b)=>(free(b)-free(a))||U[a].n.localeCompare(U[b].n,'vi')).forEach(k=>{it.push({group:'Kho – điều động khi thiếu người',label:U[k].n+' · Kho'+(ROS[k]?' · '+ROS[k].xe+' '+VTN[ROS[k].vt]:''),sub:(free(k)?'':'Đang nghỉ phép · ')+(hist(k)||'Nhân viên kho đi giao hàng thay'),ma:k,key:k});used.add(k);});
     ppl.filter(k=>!used.has(k)).sort((a,b)=>(free(b)-free(a))||((ROS[a]||{}).xe||'zz').localeCompare((ROS[b]||{}).xe||'zz')||U[a].n.localeCompare(U[b].n,'vi')).forEach(k=>{const t=teamOf(k);it.push({group:'Tất cả nhân sự',label:lab(k),sub:(free(k)?'':'Đang nghỉ phép · ')+[hist(k),t?'đội '+(TEAMN[t]||t):''].filter(Boolean).join(' · '),ma:k,key:k});});
     openPick('Chọn người điều động',it,p=>{st.ma=p.ma;st.di2=0;if(p.set)$('ddVt').value=p.set;setB('ddMaB',U[p.ma].n);info();});};
