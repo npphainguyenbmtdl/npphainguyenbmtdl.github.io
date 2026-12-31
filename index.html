@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Công ty TNHH Đầu Tư và Phát Triển Thương Mại Hải Nguyên</title>
+<title>Công ty TNHH ĐT &amp; PT Thương Mại Hải Nguyên</title>
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <meta name="theme-color" content="#0f6b4f">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4">
@@ -156,14 +156,14 @@ label>.dw,.npf label>.dw{flex:none;width:100%;max-width:220px}
 .lglogo{display:block;width:100%;max-width:280px;height:auto;margin:0 auto 10px}
 .brand{display:flex;align-items:center;gap:8px}.brand .bmark{width:34px;height:auto;flex:none}.brand .bt{min-width:0}
 .tnl{color:var(--acc,#0f6b4f);text-decoration:underline;cursor:pointer;font-weight:600}.tndr td{background:#f4faf7!important;display:block!important;width:auto!important}.tndr td::before{display:none!important;content:none!important}.tnd{padding:8px 6px;font-size:14px;line-height:1.45;text-align:left}.tnh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px}.tns{color:#667;font-size:13px;margin-bottom:6px}.tng{margin-top:8px}.tnm{color:#667;font-size:12px}.tni{padding-left:10px;font-variant-numeric:tabular-nums}
-.lglogo{max-width:250px}.brand .bmark{width:auto;height:38px}.vlk{color:var(--vnm);text-decoration:underline;font-weight:700}
+@media(max-width:640px){.brand .bt h1{white-space:normal!important;overflow:visible!important;font-size:13.5px!important;line-height:1.25}}.lglogo{max-width:250px}.brand .bmark{width:auto;height:38px}.vlk{color:var(--vnm);text-decoration:underline;font-weight:700}
 </style>
 </head>
 <body>
 <div id="lg"><form id="lgF" autocomplete="on">
   <img class="lglogo" src="logo.png?v=4" alt="Hải Nguyên" onerror="this.remove()">
-  <h1>Công ty TNHH Đầu Tư và Phát Triển Thương Mại Hải Nguyên</h1>
-  <p>Đăng nhập bằng mã đăng nhập (ví dụ: trangltt) và mật khẩu được cấp.</p>
+  <h1>Công ty TNHH ĐT &amp; PT Thương Mại Hải Nguyên</h1>
+  <p>Đăng nhập bằng mã đăng nhập (ví dụ: tên + chữ đầu của họ và chữ lót) và mật khẩu được cấp.</p>
   <label for="lgU">Mã đăng nhập</label><input type="text" id="lgU" autocomplete="username" autocapitalize="none" spellcheck="false" required>
   <label for="lgP">Mật khẩu</label><input type="password" id="lgP" autocomplete="current-password" required>
   <label style="display:flex;gap:6px;align-items:center;font-weight:500"><input type="checkbox" id="lgR"> Ghi nhớ trên máy này</label>
@@ -176,7 +176,7 @@ label>.dw,.npf label>.dw{flex:none;width:100%;max-width:220px}
 <div class="wrap" id="app" hidden>
   <div class="top">
     <div class="row">
-      <div class="brand"><img class="bmark" src="logo-mark.png?v=4" alt="" onerror="this.remove()"><div class="bt"><h1>Công ty TNHH Đầu Tư và Phát Triển Thương Mại Hải Nguyên</h1><p id="who"></p></div></div><div class="rbtn"><button class="btn bell" id="bBell" type="button" title="Thông báo" hidden>🔔<span id="bellN" hidden></span></button><button class="btn mmenu" id="bMenu" type="button" aria-expanded="false" title="Tài khoản và ngày số liệu">☰</button></div>
+      <div class="brand"><img class="bmark" src="logo-mark.png?v=4" alt="" onerror="this.remove()"><div class="bt"><h1>Công ty TNHH ĐT &amp; PT Thương Mại Hải Nguyên</h1><p id="who"></p></div></div><div class="rbtn"><button class="btn bell" id="bBell" type="button" title="Thông báo" hidden>🔔<span id="bellN" hidden></span></button><button class="btn mmenu" id="bMenu" type="button" aria-expanded="false" title="Tài khoản và ngày số liệu">☰</button></div>
       <div class="ctl">
         <label id="fWrap">Ngành hàng<select id="fNg"></select></label>
         <button class="btn" id="bPw" type="button">Đổi mật khẩu</button>
@@ -230,7 +230,7 @@ label>.dw,.npf label>.dw{flex:none;width:100%;max-width:220px}
 </div></div>
 
 <script>
-(function(){const B='1798651300';fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B&&new URLSearchParams(location.search).get('v')!==v)location.replace(location.pathname+'?v='+v+location.hash);}).catch(()=>{});})();
+(function(){const B='1798687759';fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B&&new URLSearchParams(location.search).get('v')!==v)location.replace(location.pathname+'?v='+v+location.hash);}).catch(()=>{});})();
 (function(){
 'use strict';
 const BL={}, U={}, IT=310000;let AS={};const AS0=AS;
@@ -261,14 +261,14 @@ const LOI={sai:'Sai mật khẩu. Vui lòng thử lại.',nouser:'Không có mã
 async function may(body){let j;try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});j=await r.json();}catch(e){throw new Error('Không kết nối được máy chủ mật khẩu. Kiểm tra mạng rồi thử lại.');}
   if(!j||!j.ok){const e=new Error(LOI[j&&j.err]||'Máy chủ mật khẩu báo lỗi ('+((j&&j.err)||'không rõ')+').');e.ma=j&&j.err;throw e;}return j;}
 async function dkOf(code,pass){const r=await fetch('acc.json',{cache:'no-store'});if(!r.ok)throw new Error('net');const M=await r.json(),H=await uk(code),A=M.u[H];if(!A)throw new Error('nouser');
-  if(API){const q=await khoa(code,pass),j=await may({act:'login',h:H,a:q.a});const mk=await gdec(q.k,b64(j.w));const ck=await crypto.subtle.importKey('raw',mk,'AES-GCM',false,['decrypt']);return {M,H,raw:mk,K:JSON.parse(new TextDecoder().decode(await gdec(ck,b64(A.k))))};}
+  if(API){const q=await khoa(code,pass),j=await may({act:'login',h:H,a:q.a});const mk=await gdec(q.k,b64(j.w));const ck=await crypto.subtle.importKey('raw',mk,'AES-GCM',false,['decrypt']);let z;try{z=await gdec(ck,b64(A.k2||A.k));}catch(x){if(!A.k2)throw x;z=await gdec(ck,b64(A.k));}return {M,H,raw:mk,at:q.a,K:JSON.parse(new TextDecoder().decode(z))};}
   const raw=await gdec(await kek(pass,b64(A.s),'decrypt'),b64(A.c));return {M,H,raw,K:JSON.parse(new TextDecoder().decode(raw))};}
 function mergeP(x,y){if(Array.isArray(x)&&Array.isArray(y)){const s=new Set(x.map(v=>JSON.stringify(v)));return x.concat(y.filter(v=>{const k=JSON.stringify(v);if(s.has(k))return false;s.add(k);return true;}));}
   if(x&&y&&typeof x==='object'&&typeof y==='object'){const o={...x};for(const k in y)o[k]=k in o?mergeP(o[k],y[k]):y[k];return o;}return x==null?y:x;}
 async function loadG(f,pr,v){const q=await fetch('d/'+f+'.bin?v='+v);if(!q.ok)throw new Error('net');const b=new Uint8Array(await q.arrayBuffer()),pk=await crypto.subtle.importKey('pkcs8',b64(pr),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']),ak=await crypto.subtle.importKey('raw',await crypto.subtle.decrypt({name:'RSA-OAEP'},pk,b.slice(0,384)),'AES-GCM',false,['decrypt']);
   return JSON.parse(await new Response(new Blob([await gdec(ak,b.slice(384))]).stream().pipeThrough(new DecompressionStream('gzip'))).text());}
-async function unlock(code,pass){const {M,H,raw,K}=await dkOf(code,pass);SESS={code,raw,H};if(API&&K.ns)M.g.push('mk'),K.mk=K.ns;const Qs=await Promise.all([...M.g,'me'].filter(g=>K[g]).map(g=>loadG(g==='me'?H:g,K[g],M.v)));let P=Qs.reduce((a,q)=>a?mergeP(a,q):q,null);if(!P)throw new Error('nodata');
-  Object.assign(AS,M.asof);(P.users||[]).forEach(u=>{U[u.c]={n:u.n,bp:u.bp,cv:u.cv,r:u.r};});if(P.u)U[code]=P.u;if(P.mkd){MKD=P.mkd;delete P.mkd;if($('adP'))$('adP').value=MKD;}if(P.mks){SESS.dks=P.mks;delete P.mks;const q=await khoa(code,pass);SESS.aa=q.a;}return P;}
+async function unlock(code,pass){const {M,H,raw,at,K}=await dkOf(code,pass);SESS={code,raw,H,at};if(API&&K.ns)M.g.push('mk'),K.mk=K.ns;const Qs=await Promise.all([...M.g,'me'].filter(g=>K[g]).map(g=>loadG(g==='me'?H:g,K[g],M.v)));let P=Qs.reduce((a,q)=>a?mergeP(a,q):q,null);if(!P)throw new Error('nodata');
+  Object.assign(AS,M.asof);(P.users||[]).forEach(u=>{U[u.c]={n:u.n,bp:u.bp,cv:u.cv,r:u.r,lg:u.lg};});if(P.u)U[code]=P.mks?{...P.u,r:'admin',bp:'Quản trị'}:P.u;if(P.mkd){MKD=P.mkd;delete P.mkd;if($('adP'))$('adP').value=MKD;}if(P.mks){SESS.dks=P.mks;delete P.mks;const q=await khoa(code,pass);SESS.aa=q.a;}return P;}
 const ready=loadKeys();
 (async()=>{try{const u=window.claude&&await window.claude.use('user');if(u&&await u.canEdit()){OWNER=true;$('lgOwn').hidden=false;}}catch(e){}})();
 async function go(code,pass,keep,auto){code=String(code||'').trim().toLowerCase();const btn=$('lgB'),err=$('lgE');btn.disabled=true;err.textContent=auto?'Đang mở…':'Đang kiểm tra…';
@@ -290,7 +290,7 @@ $('pwX').onclick=$('pwX2').onclick=()=>pwm.hidden=true;
 $('pwG').addEventListener('click',async()=>{const e=$('pwE'),cur=$('pwC').value,n1=$('pwN').value,n2=$('pwN2').value;
   if(n1.length<6){e.textContent='Mật khẩu mới cần ít nhất 6 ký tự.';return;} if(n1!==n2){e.textContent='Hai lần nhập không giống nhau.';return;}
   try{await dkOf(SESS.code,cur);}catch(x){e.textContent=x.ma&&x.ma!=='sai'||/máy chủ/.test(x.message)?x.message:'Mật khẩu hiện tại không đúng.';return;}
-  if(API){e.textContent='Đang lưu…';try{if(n1===MKD)throw new Error('Hãy chọn mật khẩu khác mật khẩu ban đầu.');const c=SESS.code,o=await khoa(c,cur),q=await khoa(c,n1);await may({act:'set',h:SESS.H,a:o.a,na:q.na,w:toB64(await genc(q.k,SESS.raw))});if(SESS.aa)SESS.aa=q.a;let keep=false;try{keep=!!localStorage.getItem('hnDhPw');}catch(x){}if(ls.get('hnDhPw'))ls.set('hnDhPw',JSON.stringify({c,p:n1}),keep);
+  if(API){e.textContent='Đang lưu…';try{if(n1===MKD)throw new Error('Hãy chọn mật khẩu khác mật khẩu ban đầu.');const c=SESS.code,o=await khoa(c,cur),q=await khoa(c,n1);await may({act:'set',h:SESS.H,a:o.a,na:q.na,w:toB64(await genc(q.k,SESS.raw))});SESS.at=q.a;if(SESS.aa)SESS.aa=q.a;let keep=false;try{keep=!!localStorage.getItem('hnDhPw');}catch(x){}if(ls.get('hnDhPw'))ls.set('hnDhPw',JSON.stringify({c,p:n1}),keep);
     e.textContent='';$('pwA').hidden=true;$('pwB').hidden=false;$('pwB').querySelector('p').innerHTML='<b>Đã đổi mật khẩu.</b> Từ giờ đăng nhập bằng mật khẩu mới trên mọi máy; mật khẩu cũ không dùng được nữa.';$('pwCode').hidden=true;$('pwCp').hidden=true;}catch(x){e.textContent=x.message;}return;}
   e.textContent='Đang tạo mã…';const salt=crypto.getRandomValues(new Uint8Array(16));const w=await genc(await kek(n1,salt,'encrypt'),SESS.raw);const s=toB64(salt),wb=toB64(w);$('pwCode').value='HNPW-'+btoa(JSON.stringify({h:SESS.H,s,c:wb}));$('pwA').hidden=true;$('pwB').hidden=false;e.textContent='';return;
   if(API){try{await apiSet(SESS.code,SESS.raw,s,wb,'tu-doi');let keep=false;try{keep=!!localStorage.getItem('hnDhPw');}catch(x){}if(ls.get('hnDhPw'))ls.set('hnDhPw',JSON.stringify({c:SESS.code,p:n1}),keep);
@@ -332,15 +332,15 @@ function addMic(inp){if(!SRC||!inp||inp.dataset.mic||!inp.parentNode)return;inp.
 if(SRC){const scanMic=n=>{if(n.nodeType!==1)return;if(n.matches&&n.matches('input[type=search]'))addMic(n);if(n.querySelectorAll)n.querySelectorAll('input[type=search]').forEach(addMic);};
   new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(scanMic))).observe(document.body,{childList:true,subtree:true});document.querySelectorAll('input[type=search]').forEach(addMic);}
 function admList(){const can=!!(SESS&&SESS.dks),q=NOD($('admQ').value||'');
-  $('admL').innerHTML=(can?'':'')+Object.keys(U).filter(c=>!q||NOD(c).includes(q)||NOD(U[c].n).includes(q)).slice(0,60).map(c=>'<div class="acc"><div><b>'+esc(U[c].n)+'</b> · '+esc(c)+'<small>'+esc(U[c].cv||RL[U[c].r]||'')+' · '+esc(U[c].bp||'')+(U[c].pq?' · <b>đã phân quyền</b>':'')+(U[c].web?' · <b>thêm trên web</b>'+(U[c].note?' ('+esc(U[c].note)+')':''):'')+' · '+(U[c].t?(U[c].by==='qt'?'Quản trị cấp lại ':'Tự đổi ')+U[c].t.split('-').reverse().join('/'):'Mật khẩu ban đầu')+'</small></div>'+(can?'<span><input type="text" placeholder="Mật khẩu mới" id="rs-'+c+'" style="width:130px"> <button class="btn" data-rs="'+c+'">Lưu</button>'+(API&&SESS.mk?' <button class="btn" data-pq="'+c+'">Phân quyền</button>':'')+(U[c].web&&API?' <button class="btn" data-del="'+c+'" title="Xóa tài khoản thêm trên web">Xóa</button>':'')+'</span>':'')+'</div><div class="pqbox" id="pq-'+c+'" hidden>'+'</div>').join('');}
+  $('admL').innerHTML=(can?'':'')+Object.keys(U).filter(c=>!q||NOD(c).includes(q)||NOD(U[c].n).includes(q)).slice(0,60).map(c=>'<div class="acc"><div><b>'+esc(U[c].n)+'</b> · '+esc(c)+'<small>'+esc(U[c].cv||RL[U[c].r]||'')+' · '+esc(U[c].bp||'')+(U[c].pq?' · <b>đã phân quyền</b>':'')+(U[c].web?' · <b>thêm trên web</b>'+(U[c].note?' ('+esc(U[c].note)+')':''):'')+' · '+(U[c].t?(U[c].by==='qt'?'Quản trị cấp lại ':'Tự đổi ')+U[c].t.split('-').reverse().join('/'):'Mật khẩu ban đầu')+'</small></div>'+(can&&SESS.dks[c]?'<span><input type="text" placeholder="Mật khẩu mới" id="rs-'+c+'" style="width:130px"> <button class="btn" data-rs="'+c+'">Lưu</button>'+(API&&SESS.mk?' <button class="btn" data-pq="'+c+'">Phân quyền</button>':'')+(U[c].web&&API?' <button class="btn" data-del="'+c+'" title="Xóa tài khoản thêm trên web">Xóa</button>':'')+'</span>':'')+'</div><div class="pqbox" id="pq-'+c+'" hidden>'+'</div>').join('');}
 function admOpen(){if(!API){$('admA').hidden=true;$('admC').closest('label').hidden=true;$('adm').querySelector('.sub').textContent='Danh sách tài khoản đang dùng. Thêm người, cấp lại mật khẩu, phân quyền ngay trên trang cần máy chủ riêng của Hải Nguyên (chưa có); trước mắt nhắn Claude làm.';}if(API){$('admA').hidden=true;$('admC').closest('label').hidden=true;$('adm').querySelector('.sub').textContent='Nhân viên tự đổi mật khẩu ngay trên web. Ai quên thì cấp lại ở đây: nhập mật khẩu mới, bấm Lưu, rồi báo cho người đó. Thêm người hoặc đổi quyền: nhắn Claude.';}$('admC').value='';amsg('');adPrep();rsPrep();admList();if(API&&SESS.aa)may({act:'list',ah:SESS.H,aa:SESS.aa}).then(async j=>{for(const c in U){const o=j.l[await uk(c)];if(o){U[c].t=o.t;U[c].by=o.by;}}admList();}).catch(x=>amsg(x.message));$('adm').hidden=false;}
 $('bAdm').addEventListener('click',admOpen);$('admX').onclick=()=>$('adm').hidden=true;$('admQ').addEventListener('input',admList);
 $('adm').addEventListener('click',async e=>{const b=e.target.closest('[data-rs]');if(b){const c=b.dataset.rs,v=$('rs-'+c).value.trim();if(v.length<6){amsg('Mật khẩu cần ít nhất 6 ký tự.');return;}
   b.disabled=true;amsg('Đang lưu…',true);try{const mk=b64(SESS.dks[c]),q=await khoa(c,v);await may({act:'reset',ah:SESS.H,aa:SESS.aa,h:await uk(c),na:q.na,w:toB64(await genc(q.k,mk))});U[c].t=todayS();U[c].by='qt';admList();amsg('Đã cấp mật khẩu mới cho '+U[c].n+': '+v,true);}catch(x){amsg(x.message);}finally{b.disabled=false;}}});
 let rsLoi=null;
-function rsPrep(){const ok=!!(API&&MKD&&SESS&&SESS.dks&&SESS.aa);$('rsAllB').hidden=!ok;if(!ok)return;const b=$('rsAll');b.dataset.ok='';if(!b.disabled)b.textContent='Cấp lại cho tất cả';$('rsAllT').textContent='Đặt mật khẩu của toàn bộ nhân viên về mật khẩu ban đầu: '+MKD+'. Ai đã tự đổi cũng bị đặt lại. Tài khoản quản trị giữ nguyên. Mất khoảng 1–3 phút.';}
+function rsPrep(){const ok=!!(API&&MKD&&SESS&&SESS.dks&&SESS.aa);$('rsAllB').hidden=!ok;if(!ok)return;const b=$('rsAll');b.dataset.ok='';if(!b.disabled)b.textContent='Cấp lại cho tất cả';$('rsAllT').textContent='Đặt mật khẩu của toàn bộ nhân viên về mật khẩu ban đầu: '+MKD+'. Ai đã tự đổi cũng bị đặt lại. Tài khoản quản trị và tài khoản xem lương giữ nguyên. Mất khoảng 1–3 phút.';}
 $('rsAll').addEventListener('click',async()=>{const b=$('rsAll');if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Bấm lần nữa để xác nhận';return;}
-  const ds=rsLoi||Object.keys(SESS.dks).filter(c=>c!==SESS.code&&!(U[c]&&U[c].r==='admin')),loi=[];let n=0,why='';b.disabled=true;b.dataset.ok='';
+  const ds=rsLoi||Object.keys(SESS.dks).filter(c=>c!==SESS.code&&!(U[c]&&(U[c].r==='admin'||U[c].lg))),loi=[];let n=0,why='';b.disabled=true;b.dataset.ok='';
   for(const c of ds){b.textContent='Đang cấp lại '+(++n)+'/'+ds.length+' – đừng đóng trang';try{const q=await khoa(c,MKD);await may({act:'reset',ah:SESS.H,aa:SESS.aa,h:await uk(c),na:q.na,w:toB64(await genc(q.k,b64(SESS.dks[c])))});if(U[c]){U[c].t=todayS();U[c].by='qt';}}catch(x){loi.push(c);why=x.message;}}
   b.disabled=false;admList();rsLoi=loi.length?loi:null;b.textContent=loi.length?'Làm lại '+loi.length+' tài khoản bị lỗi':'Cấp lại cho tất cả';
   amsg(loi.length?'Đã cấp lại '+(ds.length-loi.length)+'/'+ds.length+' tài khoản. Chưa được: '+loi.join(', ')+'. '+why:'Đã cấp lại mật khẩu ban đầu cho '+ds.length+' nhân viên: '+MKD,!loi.length);});
@@ -986,7 +986,7 @@ function xlScopes(){const X=D.xl;if(!X)return[];const me=X.acc[SESS&&SESS.code];
   if(ROLE==='admin')return [{id:'ALL',ten:'Tất cả',doi:null,ng:null}].concat(Object.values(X.acc).map(a=>({id:a.doi,ten:X.doi_ten[a.doi],doi:a.doi,ng:a.ng})));
   return me?[{id:me.doi,ten:X.doi_ten[me.doi],doi:me.doi,ng:me.ng}]:[];}
 function xlFn(t,sc){return t+'_'+(AS.ky||KYC||'').replace('-','_')+(sc&&sc.doi?'_'+sc.ten.replace(/[^\wÀ-ỹ]+/g,'_'):'')+'_'+new Date().toISOString().slice(0,10)+'.xlsx';}
-function xlPre(t,sc){return [['CÔNG TY TNHH ĐẦU TƯ VÀ PHÁT TRIỂN THƯƠNG MẠI HẢI NGUYÊN'],[t],['Kỳ lương: '+(AS.ky_label||AS.ky||'')+(sc&&sc.doi?' · '+sc.ten:'')+' · xuất ngày '+new Date().toLocaleDateString('vi-VN')],[]];}
+function xlPre(t,sc){return [['CÔNG TY TNHH ĐT & PT THƯƠNG MẠI HẢI NGUYÊN'],[t],['Kỳ lương: '+(AS.ky_label||AS.ky||'')+(sc&&sc.doi?' · '+sc.ten:'')+' · xuất ngày '+new Date().toLocaleDateString('vi-VN')],[]];}
 // mode 'doi': mọi ngành hàng của xe đội mình; 'ng': chỉ ngành mình, mọi người có giao ngành đó
 async function exportXL(mode,sc){const X=D.xl;const all=!sc||!sc.doi;
   const inI=i=>all||(mode==='doi'?i.doi===sc.doi:sc.ng.includes(i.ng));const inD=d=>all||d===sc.doi;
@@ -1172,7 +1172,7 @@ function vUng(m){const u=D.ung;const c=card('Tiền ứng của tôi','Theo dõi
   const R1=(l,v,cls)=>'<div class="r'+(cls?' '+cls:'')+'"><span class="l">'+l+'</span><b class="v">'+v+'</b></div>';
   c.appendChild(h('div',{class:'brk'},R1(u.tru?'Còn nợ sau trừ kỳ này':'Còn nợ',N0(u.con)+' đ','t')+R1('Đã ứng',N0(u.ung)+' đ')+R1('Đã trả',N0(u.ung-u.con)+' đ')+(u.tru?R1('Trừ vào lương kỳ này',N0(u.tru)+' đ'):'')));m.appendChild(c);}
 /* ---------- Nghỉ phép · Điều động · Thông báo ---------- */
-let HR=null,HRBUSY=false,HRERR='',HRMSG='';
+let HRDUNG='',HR=null,HRBUSY=false,HRERR='',HRMSG='';
 /* (24/12) thủ kho luôn thấy mục xem xét đơn phụ kho, kể cả khi chưa có đơn: ánh xạ phụ kho → thủ kho lấy từ d/vf.json (chỉ mã tài khoản) */
 let PKTK=null;
 const TKPK=()=>{if(!PKTK||!SESS)return[];return Object.keys(PKTK).filter(k=>(PKTK[k].x||[]).concat(PKTK[k].tb||[]).includes(SESS.code)).map(k=>(U&&U[k]&&U[k].n)||k);};
@@ -1200,9 +1200,9 @@ const HHM=s=>s?s.slice(11,16)+' '+DM(s.slice(0,10)):'';
 const todayS=()=>{const d=new Date(Date.now()+7*3600e3);return d.toISOString().slice(0,10);};
 async function myProof(){const c=SESS.code,raw=SESS.raw;return proofOf(U[c]&&U[c].qk&&!U[c].web&&!U[c].pq&&raw.length>32?raw.slice(0,32):raw);}
 const HRERRS={ngay_duyet:'Ngày duyệt phải nằm trong khoảng ngày nhân viên xin nghỉ.',khong_thay:'Không tìm thấy lệnh điều động này (có thể đã bị xóa).',da_xu_ly:'Lệnh này đã được điều chỉnh hoặc hủy trước đó – tải lại trang để xem lệnh mới nhất.',proof:'Không xác thực được tài khoản. Hãy đăng xuất rồi đăng nhập lại.',ngay:'Ngày không hợp lệ.',qua_khu:'Không đăng ký nghỉ cho ngày đã qua.',da_xx:'Đơn này đã được xem xét rồi.',som:'Phải xin nghỉ trước ít nhất 2 ngày. Ví dụ hôm nay 08/12 thì chỉ xin nghỉ được từ ngày 10/12 trở đi.',cn:'Khoảng ngày chọn chỉ có Chủ nhật.',dai:'Mỗi đơn tối đa 30 ngày làm việc.',ly_do:'Vui lòng ghi lý do nghỉ.',trung:'Trùng với đơn nghỉ khác của bạn (đang chờ duyệt hoặc đã duyệt).',quyen:'Bạn không có quyền làm việc này.',khong:'Đơn không còn ở trạng thái chờ duyệt.',bad:'Thông tin chưa đúng.',loi:'Máy chủ báo lỗi, vui lòng thử lại.'};
-async function hrCall(body){if(!API)throw new Error('Chưa kết nối máy chủ.');let j=null;
-  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({npp:NPPK,c:SESS.code,n:U[SESS.code].n,proof:await myProof()},body))});j=await r.json();}catch(e){throw new Error('Không kết nối được máy chủ, vui lòng thử lại.');}
-  if(!j||!j.ok){if(j&&j.err==='day')throw new Error('Ngày '+j.ngay.map(DM).join(', ')+' đã có '+({TX:'tài xế',GHC:'GH chính',GHP:'GH phụ'}[j.pos]||'người cùng vị trí')+' khác đăng ký nghỉ (mỗi ngày tối đa 1 tài xế, 1 GH chính, 1 GH phụ; ai đăng ký trước được duyệt trước). Chọn ngày khác. Trường hợp đột xuất, liên hệ trực tiếp cấp quản lý.');throw new Error(HRERRS[j&&j.err]||'Máy chủ chưa có chức năng nghỉ phép (cần cập nhật mã Apps Script).');}
+async function hrCall(body){if(!API)throw new Error('Chưa kết nối máy chủ.');if(HRDUNG)throw new Error(HRDUNG);let j=null;
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({h:SESS.H,a:SESS.at},body))});j=await r.json();}catch(e){throw new Error('Không kết nối được máy chủ, vui lòng thử lại.');}
+  if(!j||!j.ok){if(j&&j.err==='day')throw new Error('Ngày '+j.ngay.map(DM).join(', ')+' đã có '+({TX:'tài xế',GHC:'GH chính',GHP:'GH phụ'}[j.pos]||'người cùng vị trí')+' khác đăng ký nghỉ (mỗi ngày tối đa 1 tài xế, 1 GH chính, 1 GH phụ; ai đăng ký trước được duyệt trước). Chọn ngày khác. Trường hợp đột xuất, liên hệ trực tiếp cấp quản lý.');if(j&&(j.err==='sai'||j.err==='khoa'))throw new Error(HRDUNG='Mật khẩu của bạn đã được đổi ở nơi khác. Hãy đăng xuất rồi đăng nhập lại.');throw new Error(j&&j.err==='bad'&&body.act==='hr_get'?'Máy chủ chưa có chức năng nghỉ phép (cần dán bản mã mới).':HRERRS[j&&j.err]||'Máy chủ báo lỗi, vui lòng thử lại.');}
   const zm=HR&&HR.zma;HR=j;if(!HR.zma&&zm&&!HR.zalo)HR.zma=zm;bellUpd();return j;}
 function bellUpd(){const b=$('bBell');if(!b)return;b.hidden=!HR;const n=HR?HR.tb.filter(x=>!x.doc).length:0;$('bellN').textContent=n?String(n):'';$('bellN').hidden=!n;}
 async function hrLoad(){if(!API||HRBUSY)return;HRBUSY=true;try{await hrCall({act:'hr_get'});HRERR='';}catch(e){HRERR=e.message;}finally{HRBUSY=false;}if(cur()[0]==='nhan-su'||cur()[0]==='dieu-phoi')render();if(BELLOPEN)bellOpen();}
@@ -1299,10 +1299,10 @@ function vDP(m){if(!nsReady(m)){const X=Object.entries(D.xeinfo||{}).filter(([b,
 function nsBellBody(m){const me=HR.me;
   /* Thông báo công ty */
   {const c=card('📢 Thông báo công ty');
-   if(HR.admin){c.appendChild(h('div',{class:'npf'},'<label class="w">Tiêu đề<input id="tcTd" maxlength="120" placeholder="Ví dụ: Lịch nghỉ Tết Nguyên đán 2027"></label><label class="w" style="flex-basis:100%">Nội dung<textarea id="tcNd" maxlength="1500" rows="4" placeholder="Nội dung gửi cho toàn thể nhân viên"></textarea></label><label>Gửi tới<select id="tcTo"><option value="">Toàn công ty</option><option value="Giao hàng">Toàn bộ giao hàng (4 đội)</option><option value="Giao hàng Pepsi">Đội giao hàng Pepsi</option><option value="Giao hàng Tổng hợp">Đội giao hàng Tổng hợp</option><option value="Giao hàng Unilever">Đội giao hàng Unilever</option><option value="Giao hàng Vinamilk">Đội giao hàng Vinamilk</option></select></label><button class="btn pri" id="tcGo" type="button">Gửi thông báo</button>'));
-     c.appendChild(h('p',{class:'sub',id:'tcSub'},'Người nhận xem trên web (chuông 🔔) và qua Zalo nếu đã liên kết. Quản trị luôn nhận bản sao.'));}
+   if(HR.admin){c.appendChild(h('div',{class:'npf'},'<label class="w">Tiêu đề<input id="tcTd" maxlength="120" placeholder="Ví dụ: Lịch nghỉ Tết Nguyên đán 2027"></label><label class="w" style="flex-basis:100%">Nội dung<textarea id="tcNd" maxlength="1500" rows="4" placeholder="Nội dung gửi cho toàn thể nhân viên"></textarea></label><label>Gửi tới<select id="tcTo"><option value="">Toàn công ty</option><option value="Giao hàng">Toàn bộ giao hàng</option>'+Object.keys(HR.nhom_ds||{}).filter(g=>g!=="Quản trị").sort((a,b)=>a.localeCompare(b,"vi")).map(g=>'<option value="'+esc(g)+'">'+esc(g)+'</option>').join('')+'</select></label><button class="btn pri" id="tcGo" type="button">Gửi thông báo</button>'));
+     c.appendChild(h('p',{class:'sub',id:'tcSub'},'Người nhận xem trên web (chuông 🔔) khi mở trang. Quản trị luôn nhận bản sao.'));}
    const L=HR.tbc||[];if(!L.length)c.appendChild(h('p',{class:'sub'},'Chưa có thông báo.'));
-   L.slice(0,10).forEach(x=>c.appendChild(h('div',{class:'tcx'},'<div class="tt">'+esc(HHM(x.luc))+' · '+esc(x.by)+(x.gt&&x.gt.length?' · <span class="pill">Gửi: '+esc(x.gt[0]==='Giao hàng'?'Toàn bộ giao hàng':x.gt.map(g=>'Đội '+g.replace('Giao hàng','giao hàng')).join(', '))+'</span>':'')+'</div><b>'+esc(x.td)+'</b><div class="nd">'+esc(x.nd)+'</div>'+(HR.admin?'<button class="btn" type="button" data-tcan="'+esc(x.id)+'">Ẩn</button>':''))));
+   L.slice(0,10).forEach(x=>c.appendChild(h('div',{class:'tcx'},'<div class="tt">'+esc(HHM(x.luc))+' · '+esc(x.by)+(x.gt&&x.gt.length?' · <span class="pill">Gửi: '+esc(x.gt[0]==='Giao hàng'?'Toàn bộ giao hàng':x.gt.map(g=>g).join(', '))+'</span>':'')+'</div><b>'+esc(x.td)+'</b><div class="nd">'+esc(x.nd)+'</div>'+(HR.admin?'<button class="btn" type="button" data-tcan="'+esc(x.id)+'">Ẩn</button>':''))));
    m.appendChild(c);}
   /* Thông báo */
   {const c=card('Thông báo của tôi');const T=HR.tb.slice(0,20);
@@ -1355,7 +1355,7 @@ function nsBind(){setTimeout(()=>{
     if(HR&&HR.zalo){HRMSG='Đã liên kết Zalo. Bot đã nhắn xác nhận cho bạn.';HRERR='';}else{if(HR)HR.zma=code;HRMSG='';HRERR=wh?'Chưa nhận được mã '+code+'. Kiểm tra đã gửi đúng mã cho đúng bot rồi bấm Kiểm tra lại.':'Chưa nhận được mã. Bấm Bắt đầu, rồi gửi lại mã '+code+' cho bot ngay trong 25 giây.';}if(BELLOPEN)bellOpen();else render();};
   const zh=$('zHuy');if(zh)zh.onclick=()=>{zh.disabled=true;hrDo({act:'hr_zhuy'},'Đã hủy liên kết Zalo.');};
   const tg=$('tcGo');if(tg)tg.onclick=()=>{const td=$('tcTd').value.trim(),nd=$('tcNd').value.trim();if(!td||!nd){HRERR='Nhập tiêu đề và nội dung.';HRMSG='';render();return;}
-    const to=$('tcTo').value,tn=to?(to==='Giao hàng'?'toàn bộ giao hàng':'đội '+to.replace('Giao hàng','giao hàng')):'toàn công ty';const cnt=to?(to==='Giao hàng'?['Giao hàng Pepsi','Giao hàng Tổng hợp','Giao hàng Unilever','Giao hàng Vinamilk'].reduce((a,g)=>a+((HR.nhom_ds||{})[g]||0),0):((HR.nhom_ds||{})[to]||0)):0;
+    const to=$('tcTo').value,tn=to?(to==='Giao hàng'?'toàn bộ giao hàng':'nhóm '+to):'toàn công ty';const cnt=to?(to==='Giao hàng'?Object.keys(HR.nhom_ds||{}).filter(g=>g.startsWith('Giao hàng')).reduce((a,g)=>a+((HR.nhom_ds||{})[g]||0),0):((HR.nhom_ds||{})[to]||0)):0;
     if(!tg.dataset.ok){tg.dataset.ok='1';tg.textContent='Bấm lần nữa để gửi cho '+tn+(cnt?' ('+cnt+' người)':'');return;}tg.disabled=true;tg.textContent='Đang gửi…';hrDo({act:'hr_tbc',tieu_de:td,noi_dung:nd,gui_toi:to?[to]:[]},'Đã gửi thông báo cho '+tn+'.');};
   const tt=$('tcTo');if(tt)tt.onchange=()=>{const g=$('tcGo');g.dataset.ok='';g.textContent='Gửi thông báo';};
   document.querySelectorAll('[data-tcan]').forEach(b=>b.onclick=()=>{b.disabled=true;hrDo({act:'hr_tbc_an',id:b.dataset.tcan},'Đã ẩn thông báo.');});
@@ -1383,7 +1383,7 @@ function nsBind(){setTimeout(()=>{
 const TEAMN={'PEPSI':'Pepsi','TỔNG HỢP':'Tổng hợp','UNI-VNM':'Unilever–Vinamilk'};
 let DDPRE=null;
 function ddBind(dg){const R=HR.roster,ROS={};R.forEach(r=>ROS[r.ma]=r);const today=todayS();
-  const RH={};((D.luong&&D.luong.nguoi)||[]).forEach(p=>{if(!p.ma)return;const r={doi:String(p.doi||'').split(',')[0].trim(),tx:0,ghc:0,ghp:0};const T={};if(Array.isArray(p.ct)&&p.ct.length){p.ct.forEach(c=>{const n=+c.ngay||0;T[c.doi]=(T[c.doi]||0)+n;if(c.vt==='GH chính')r.ghc+=n;else if(c.vt==='Tài xế')r.tx+=n;else r.ghp+=n;});r.doi=Object.keys(T).sort((a,b)=>T[b]-T[a])[0]||r.doi;}else{r.tx=+p.tx||0;r.ghc=+p.ghc||0;r.ghp=+p.ghp||0;}RH[p.ma]=r;});
+  const RH={};((D.luong&&D.luong.nguoi)||[]).forEach(p=>{if(!p.ma)return;const r={doi:p.ng4||'',tx:0,ghc:0,ghp:0};const T={};if(Array.isArray(p.ct)&&p.ct.length){p.ct.forEach(c=>{const n=+c.ngay||0;T[p.ng4||'']=(T[p.ng4||'']||0)+n;if(c.vt==='GH chính')r.ghc+=n;else if(c.vt==='Tài xế')r.tx+=n;else r.ghp+=n;});r.doi=Object.keys(T).sort((a,b)=>T[b]-T[a])[0]||r.doi;}else{r.tx=+p.tx||0;r.ghc=+p.ghc||0;r.ghp=+p.ghp||0;}RH[p.ma]=r;});
   const teamOf=ma=>(RH[ma]||{}).doi||'';
   const XT={};R.forEach(r=>{if(!r.xe)return;const t=teamOf(r.ma);if(!t)return;XT[r.xe]=XT[r.xe]||{};XT[r.xe][t]=(XT[r.xe][t]||0)+1;});
   const xeTeam=xe=>{const o=XT[xe]||{};return Object.keys(o).sort((a,b)=>o[b]-o[a])[0]||'';};
@@ -1418,7 +1418,7 @@ function ddBind(dg){const R=HR.roster,ROS={};R.forEach(r=>ROS[r.ma]=r);const tod
         it.push({group:'Gợi ý – người cùng xe '+xe,label:lab(r.ma),sub,ma:r.ma,set});used.add(r.ma);});}
     const cand=ppl.filter(k=>!used.has(k)&&free(k)&&ROS[k]&&ROS[k].vt==='ghp'&&!ROS[k].tt&&RH[k]&&(RH[k].ghc||RH[k].tx)).sort((a,b)=>((teamOf(b)===T)-(teamOf(a)===T))||((RH[b].ghc+RH[b].tx)-(RH[a].ghc+RH[a].tx))||U[a].n.localeCompare(U[b].n,'vi'));
     cand.forEach(k=>{const t=teamOf(k);it.push({group:T?'Gợi ý – GH phụ từng làm vai trò chính (ưu tiên đội '+(TEAMN[T]||T)+')':'Gợi ý – GH phụ từng làm vai trò chính',label:lab(k),sub:hist(k)+(t?' · đội '+(TEAMN[t]||t):''),ma:k});used.add(k);});
-    Object.keys(U).filter(k=>/phụ kho/i.test(U[k].bp||'')&&!used.has(k)&&k!==st.thay).sort((a,b)=>(free(b)-free(a))||U[a].n.localeCompare(U[b].n,'vi')).forEach(k=>{it.push({group:'Phụ kho – điều động khi thiếu người',label:U[k].n+' · Phụ kho'+(ROS[k]?' · '+ROS[k].xe+' '+VTN[ROS[k].vt]:''),sub:(free(k)?'':'Đang nghỉ phép · ')+(hist(k)||'Phụ kho đi giao hàng thay – hưởng chế độ vị trí được giao'),ma:k,key:k});used.add(k);});
+    Object.keys(U).filter(k=>/^kho$/i.test(U[k].bp||'')&&!used.has(k)&&k!==st.thay).sort((a,b)=>(free(b)-free(a))||U[a].n.localeCompare(U[b].n,'vi')).forEach(k=>{it.push({group:'Kho – điều động khi thiếu người',label:U[k].n+' · Kho'+(ROS[k]?' · '+ROS[k].xe+' '+VTN[ROS[k].vt]:''),sub:(free(k)?'':'Đang nghỉ phép · ')+(hist(k)||'Nhân viên kho đi giao hàng thay'),ma:k,key:k});used.add(k);});
     ppl.filter(k=>!used.has(k)).sort((a,b)=>(free(b)-free(a))||((ROS[a]||{}).xe||'zz').localeCompare((ROS[b]||{}).xe||'zz')||U[a].n.localeCompare(U[b].n,'vi')).forEach(k=>{const t=teamOf(k);it.push({group:'Tất cả nhân sự',label:lab(k),sub:(free(k)?'':'Đang nghỉ phép · ')+[hist(k),t?'đội '+(TEAMN[t]||t):''].filter(Boolean).join(' · '),ma:k,key:k});});
     openPick('Chọn người điều động',it,p=>{st.ma=p.ma;st.di2=0;if(p.set)$('ddVt').value=p.set;setB('ddMaB',U[p.ma].n);info();});};
   ['ddVt','ddTu','ddDen'].forEach(i=>$(i).addEventListener('input',info));
